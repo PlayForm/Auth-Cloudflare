@@ -75,7 +75,7 @@ hermes chat -q "Reply with exactly: Cloudflare Workers AI connection confirmed."
 curl -sS "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/ai/v1/chat/completions" \
 	-H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
 	-H "Content-Type: application/json" \
-	-d '{"model":"@cf/deepseek-ai/deepseek-v4.1-flash-1017","messages":[{"role":"user","content":"Say OK"}]}'
+	-d '{"model":"@cf/deepseek-ai/deepseek-v4.1-flash-1214","messages":[{"role":"user","content":"Say OK"}]}'
 ```
 
 ## Local dev with the installed binary
@@ -102,7 +102,7 @@ configured:false` + `exit_code: 2`, never a bare "exited with code 2".
 ## Recommended routing
 
 ```text
-Default:            @cf/deepseek-ai/deepseek-v4.1-flash-1017
+Default:            @cf/deepseek-ai/deepseek-v4.1-flash-1214
 Long context:       @cf/thinkingmachines/inkling-2-small    (1,048,576; text+image; tools unknown)
 Experimental:       @cf/zai-org/glm-5.3                     (conformance pending)
 Cheap fallback:     @cf/openai/gpt-oss-20b

@@ -34,12 +34,13 @@ PLUGIN_DEFAULTS = os.path.join(
     REPO_ROOT, "plugins", "auth-hermes-cloudflare", "fixtures", "plugin_defaults.json"
 )
 
-DEFAULT_MODEL = "@cf/deepseek-ai/deepseek-v4.1-flash-1017"
+DEFAULT_MODEL = "@cf/deepseek-ai/deepseek-v4.1-flash-1214"
 
 # The bundled Rust model fixtures (fixture filename = id after "@cf/<org>/").
 # BOTH DeepSeek Flash generations stay bundled: v4.1 Flash (-1017) is the
 # development default, v4 Flash (-0731) is the retained alternative.
 SIX_MODEL_IDS = [
+    "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
     "@cf/deepseek-ai/deepseek-v4.1-flash-1017",
     "@cf/deepseek-ai/deepseek-v4-flash-0731",
     "@cf/deepseek-ai/deepseek-v4-pro-0813",
@@ -60,12 +61,14 @@ OPENROUTER_FOUR_IDS = [
 # Curated policy opinions that must survive regeneration (mirrors
 # plugins/auth-hermes-cloudflare/__init__.py MODEL_POLICY).
 CURATED_RANKS = {
-    "@cf/deepseek-ai/deepseek-v4.1-flash-1017": 10,
+    "@cf/deepseek-ai/deepseek-v4.1-flash-1214": 10,
+    "@cf/deepseek-ai/deepseek-v4.1-flash-1017": 15,
     "@cf/deepseek-ai/deepseek-v4-pro-0813": 20,
     "@cf/moonshotai/kimi-k2.7-code": 30,
 }
 CURATED_REASONS = {
-    "@cf/deepseek-ai/deepseek-v4.1-flash-1017": "Validated development default.",
+    "@cf/deepseek-ai/deepseek-v4.1-flash-1214": "Validated development default.",
+    "@cf/deepseek-ai/deepseek-v4.1-flash-1017": "Previous generation of the development default.",
     "@cf/deepseek-ai/deepseek-v4-pro-0813": "Premium reasoning.",
     "@cf/moonshotai/kimi-k2.7-code": "Premium coding.",
     "@cf/zai-org/glm-5.3-flash": "Observed delivery failures; requires passing conformance suite.",
@@ -73,9 +76,10 @@ CURATED_REASONS = {
 }
 
 # The plugin's current primary-agent allow list (order is policy rank order).
-# Both DeepSeek Flash generations are offered; v4.1 Flash (-1017) is the
+# Both DeepSeek Flash generations are offered; v4.1 Flash (-1214) is the
 # default, v4 Flash (-0731) the retained cheaper-context alternative.
 PRIMARY_AGENT_MODELS = [
+    "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
     "@cf/deepseek-ai/deepseek-v4.1-flash-1017",
     "@cf/deepseek-ai/deepseek-v4-flash-0731",
     "@cf/deepseek-ai/deepseek-v4-pro-0813",

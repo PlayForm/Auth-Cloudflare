@@ -11,7 +11,7 @@
 use auth_cloudflare::catalog::{CapabilityState, ModelRecord, ModelRole, Visibility};
 use auth_cloudflare::policy::{ModelPolicy, ModelStatus};
 
-const DEEPSEEK: &str = include_str!("../fixtures/models/deepseek-v4.1-flash-1017.json");
+const DEEPSEEK: &str = include_str!("../fixtures/models/deepseek-v4.1-flash-1214.json");
 const GLM: &str = include_str!("../fixtures/models/glm-5.3-flash.json");
 const LLAMA_GUARD: &str = include_str!("../fixtures/models/llama-guard-3-8b.json");
 const DEEPSEEK_PRO: &str = include_str!("../fixtures/models/deepseek-v4-pro-0813.json");
@@ -26,8 +26,8 @@ fn normalize(fixture: &str) -> ModelRecord {
 #[test]
 fn deepseek_fixture_normalizes_to_recommended_default() {
 	let record = normalize(DEEPSEEK);
-	assert_eq!(record.id, "@cf/deepseek-ai/deepseek-v4.1-flash-1017");
-	assert_eq!(record.display_name, "DeepSeek V4.1 Flash (1017)");
+	assert_eq!(record.id, "@cf/deepseek-ai/deepseek-v4.1-flash-1214");
+	assert_eq!(record.display_name, "DeepSeek V4.1 Flash (1214)");
 	assert_eq!(record.publisher, "deepseek-ai");
 	assert_eq!(record.role, ModelRole::CodingAgent);
 	assert_eq!(record.visibility, Visibility::Recommended);
@@ -157,7 +157,7 @@ fn gpt_oss_fixture_normalizes_to_available() {
 #[test]
 fn the_three_fixtures_exercise_the_three_policy_statuses() {
 	let policy = ModelPolicy::default_policy();
-	let deepseek = policy.status_for("@cf/deepseek-ai/deepseek-v4.1-flash-1017");
+	let deepseek = policy.status_for("@cf/deepseek-ai/deepseek-v4.1-flash-1214");
 	// glm-5.3-flash was the experimental fixture until Cloudflare delisted it;
 	// the fixture now demonstrates the deprecated status.
 	let glm = policy.status_for("@cf/zai-org/glm-5.3-flash");

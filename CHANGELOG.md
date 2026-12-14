@@ -1,16 +1,59 @@
 # Changelog
 
+## 0.0.11
+
+### Feature
+
+- Catalog refreshed from `/ai/models/search` (2026-12-14 snapshot): 22
+  chat-capable models, 21 primary-agent eligible.
+- `@cf/deepseek-ai/deepseek-v4.1-flash-1214` is the new development default -
+  `DEFAULT_MODEL`, `FALLBACK_MODELS[0]` and `plugin_defaults.json`. The live
+  catalog lists it as `available` and primary-agent eligible with a
+  1,048,576-token context, $0.30/M input and $1.20/M output; chat and tool
+  calling are confirmed, and it returns reasoning content on the wire. The
+  previous `-1017` build stays bundled, resolvable and offered (as
+  `available`), never dropped.
+- `MODEL_FAMILIES_BY_ID` maps `-1214` to `deepseek-flash`, and
+  `scripts/regenerate-fixtures.py` now carries the new default in
+  `DEFAULT_MODEL`, `PRIMARY_AGENT_MODELS`, `CURATED_RANKS` and
+  `CURATED_REASONS`, so a regeneration can never silently revert it.
+- No `reasoning_effort` ladder is asserted for `-1214`: the live catalog
+  reports reasoning as `unknown`, so no effort field is sent and the model
+  reasons by default.
+
+### Fix
+
+- `_cloudflare_llm_request_middleware` accepts the core's `request=` call
+  shape. Hermes' middleware chain
+  (`hermes_cli.middleware.apply_llm_request_middleware`) passes the request as
+  a keyword, not as the positional `payload` envelope this hook was written
+  against, so every Cloudflare request raised
+  `missing 1 required positional argument: 'payload'`. The hook now rebuilds
+  the envelope when `payload` is absent; both shapes work.
+
+### Change
+
+- Bumped package version from 0.0.10 to 0.0.11 (crates `auth-cloudflare` and
+  `auth-hermes-cloudflare` incl. the path-dep pin, package.json, plugin.yaml,
+  BINARY_VERSION, README badges).
+- Regenerated `fixtures/plugin_defaults.json`, `workers_ai_catalog.json`,
+  the bundled model fixtures and `docs/catalog.generated.{yaml,md}` from the
+  fresh snapshot.
+- Tests that pinned `-1017` as the default now assert `-1214`: the
+  normalisation, picker-fallback and fallback-order cases in `catalog.rs`, and
+  the export display-name case in `main.rs`.
+
 ## 0.0.10
 
 ### Feature
 
 - Catalog refreshed from `/ai/models/search`: the account now lists 20
   chat-capable models. Two of them are new to the bundled catalog:
-  - `@cf/thinkingmachines/inkling-2-small` - 1,048,576-token context,
-    text+image input, $0.30/M input and $1.00/M output, listed by Cloudflare
-    as primary-agent eligible. Added to `PRIMARY_AGENT_MODELS`.
-  - `@cf/cloudflare/clairic-flash` - 65,536-token context, $0.10/M input,
-    listed as primary-agent eligible.
+    - `@cf/thinkingmachines/inkling-2-small` - 1,048,576-token context,
+      text+image input, $0.30/M input and $1.00/M output, listed by Cloudflare
+      as primary-agent eligible. Added to `PRIMARY_AGENT_MODELS`.
+    - `@cf/cloudflare/clairic-flash` - 65,536-token context, $0.10/M input,
+      listed as primary-agent eligible.
 - New `DEPRECATED_MODELS` const (catalog policy). Deprecation is an upstream
   fact: an id Cloudflare stops listing stays resolvable and still classifies,
   but it is never the default, never primary-agent eligible, and never offered
@@ -42,7 +85,7 @@
 - Kept `ureq` on 2.12 and ignored semver-major `ureq` bumps in
   `.github/dependabot.yml`: 3.x renamed the `tls` feature, so the bot's weekly
   3.4 bump failed every check (`package depends on ureq with feature 'tls' but
-  ureq does not have that feature`) and had to be reverted by hand each time.
+ureq does not have that feature`) and had to be reverted by hand each time.
 
 ## 0.0.9
 

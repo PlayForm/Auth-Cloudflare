@@ -2357,7 +2357,7 @@ mod tests {
 				assert!(md.contains("Cloudflare Workers AI catalog"));
 				assert!(md.contains("| Model | Status |"));
 				// Markdown rows show display names; ids appear in YAML.
-				assert!(md.contains("DeepSeek V4.1 Flash 1017"));
+				assert!(md.contains("DeepSeek V4.1 Flash 1214"));
 			},
 		);
 		let _ = std::fs::remove_dir_all(&home);

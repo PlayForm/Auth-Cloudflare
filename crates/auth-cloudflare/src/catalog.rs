@@ -14,11 +14,13 @@ use serde::{Deserialize, Serialize};
 /// Curated fallback catalog - the account-verified 31 Cloudflare-hosted Workers AI chat
 /// models, filtered to a practical coding/tool set (minus `llama-guard-3-8b`).
 ///
-/// ORDER IS POLICY: DeepSeek V4.1 Flash is the development default;
-/// GLM-5.3 Flash is experimental and intentionally NOT in the default
-/// position (delivery reliability not yet validated).
+/// ORDER IS POLICY: DeepSeek V4.1 Flash (`-1214`, the 2026-12-14 build) is the
+/// development default; the previous `-1017` build is retained directly behind
+/// it so an existing pin keeps a documented successor. GLM-5.3 Flash is
+/// experimental and intentionally NOT in the default position (delivery
+/// reliability not yet validated).
 pub const FALLBACK_MODELS: &[&str] = &[
-	"@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+	"@cf/deepseek-ai/deepseek-v4.1-flash-1214",
 	"@cf/thinkingmachines/inkling-2-small",
 	"@cf/openai/gpt-oss-120b",
 	"@cf/cloudflare/clairic-flash",
@@ -26,6 +28,7 @@ pub const FALLBACK_MODELS: &[&str] = &[
 	"@cf/zai-org/glm-4.7-flash",
 	"@cf/meta/llama-3.3-70b-instruct-fp8-fast",
 	"@cf/cloudflare/clairic",
+	"@cf/cloudflare/clef-2",
 	"@cf/cloudflare/clef-omni",
 	"@cf/qwen/qwen2.5-coder-32b-instruct",
 	"@cf/aisingapore/gemma-sea-lion-v4-27b-it",
@@ -33,6 +36,7 @@ pub const FALLBACK_MODELS: &[&str] = &[
 	"@cf/mistralai/mistral-small-3.1-24b-instruct",
 	"@cf/meta/llama-3.2-11b-vision-instruct",
 	"@cf/qwen/qwen3.8-27b",
+	"@cf/deepseek-ai/deepseek-v4.1-flash-1017",
 	"@cf/openai/gpt-oss-20b",
 	"@cf/meta/llama-4-scout-17b-16e-instruct",
 	"@cf/cloudflare/clef-flash",
@@ -333,6 +337,7 @@ pub const REASONING_EFFORTS_BY_MODEL: &[(&str, &[&str])] = &[
 /// plugin's PRIMARY_AGENT_MODELS / FALLBACK_MODELS sets). Unknown models yield
 /// no family (the sync record omits the field).
 pub const MODEL_FAMILIES_BY_ID: &[(&str, &str)] = &[
+	("@cf/deepseek-ai/deepseek-v4.1-flash-1214", "deepseek-flash"),
 	("@cf/deepseek-ai/deepseek-v4.1-flash-1017", "deepseek-flash"),
 	("@cf/deepseek-ai/deepseek-v4-flash-0731", "deepseek-flash"),
 	("@cf/deepseek-ai/deepseek-v4-pro-0813", "deepseek-flash"),
@@ -580,7 +585,7 @@ mod tests {
 
 	#[test]
 	fn normalizes_openrouter_entry() {
-		let entry = catalog_entry("@cf/deepseek-ai/deepseek-v4.1-flash-1017", 1_048_576, 1_788_800_000);
+		let entry = catalog_entry("@cf/deepseek-ai/deepseek-v4.1-flash-1214", 1_048_576, 1_788_800_000);
 		let record = ModelRecord::from_openrouter(&entry).expect("deepseek entry normalizes");
 		assert_eq!(record.publisher, "deepseek-ai");
 		assert_eq!(record.role, ModelRole::CodingAgent);
@@ -656,7 +661,7 @@ mod tests {
 	fn picker_falls_back_on_empty() {
 		let models = picker_models_from_openrouter(&serde_json::json!({ "data": [] }));
 		assert!(!models.is_empty());
-		assert_eq!(models[0], "@cf/deepseek-ai/deepseek-v4.1-flash-1017");
+		assert_eq!(models[0], "@cf/deepseek-ai/deepseek-v4.1-flash-1214");
 	}
 
 	#[test]
@@ -670,7 +675,7 @@ mod tests {
 
 	#[test]
 	fn fallback_first_model_is_default() {
-		assert_eq!(FALLBACK_MODELS[0], "@cf/deepseek-ai/deepseek-v4.1-flash-1017");
+		assert_eq!(FALLBACK_MODELS[0], "@cf/deepseek-ai/deepseek-v4.1-flash-1214");
 	}
 
 	#[test]
